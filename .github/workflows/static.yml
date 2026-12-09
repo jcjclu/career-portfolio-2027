@@ -1,0 +1,47 @@
+name: Deploy verified portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/static.yml
+      - Portfolio_2027_Jiaxi_GitHub_Pages_2026-12-10_r5.zip
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the release archive
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and extract r5
+        env:
+          ARCHIVE: Portfolio_2027_Jiaxi_GitHub_Pages_2026-12-10_r5.zip
+          SHA256: 34cb05648f7df45a5de51dc0629c5997ec16e244c01a71fcf4ea9bb7ae5b2198
+        run: |
+          echo "$SHA256  $ARCHIVE" | sha256sum --check
+          unzip -q "$ARCHIVE" -d "$RUNNER_TEMP/portfolio-site"
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload the extracted site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/portfolio-site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
