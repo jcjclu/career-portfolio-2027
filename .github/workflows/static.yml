@@ -36,7 +36,7 @@ jobs:
       - name: Verify and extract r20
         env:
           ARCHIVE: Portfolio_2027_Jiaxi_GitHub_Pages_2026-12-18_r20.zip
-          SHA256: f3c549e36c59919efe975f98f07f95e6acad0953c361a77f354fdac9e20c2da1
+          SHA256: ad7af90cec39af949dbb8eede2450b1a17db85ebd74ef98abc693f46a461107f
         run: |
           echo "$SHA256  $ARCHIVE" | sha256sum --check
           unzip -q "$ARCHIVE" -d "$RUNNER_TEMP/portfolio-site"
