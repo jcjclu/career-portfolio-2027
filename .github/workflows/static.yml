@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/static.yml
-      - Portfolio_2027_Jiaxi_GitHub_Pages_2026-12-19_r21.zip
+      - Portfolio_2027_Jiaxi_GitHub_Pages_2026-12-20_r22.zip
   workflow_dispatch:
 
 permissions:
@@ -33,10 +33,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify and extract r21
+      - name: Verify and extract r22
         env:
-          ARCHIVE: Portfolio_2027_Jiaxi_GitHub_Pages_2026-12-19_r21.zip
-          SHA256: 322fb789e6808d2e3f1c1c1a459696329b71a7023cc460bfd3ce23e8d1ce7b01
+          ARCHIVE: Portfolio_2027_Jiaxi_GitHub_Pages_2026-12-20_r22.zip
+          SHA256: d52814c3dced99a78b7396c87c9351d536f75bc255750392d1e5d68446b5473d
         run: |
           echo "$SHA256  $ARCHIVE" | sha256sum --check
           unzip -q "$ARCHIVE" -d "$RUNNER_TEMP/portfolio-site"
