@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/static.yml
-      - Portfolio_2_Studio45_2026-12-26.zip
+      - Portfolio_2_Studio45.1_2026-12-26.zip
   workflow_dispatch:
 
 permissions:
@@ -33,10 +33,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify and extract Portfolio 2 Studio 45
+      - name: Verify and extract Portfolio 2 Studio 45.1
         env:
-          ARCHIVE: Portfolio_2_Studio45_2026-12-26.zip
-          SHA256: c9e6335280d9e993417007ec5cc9ffcb45709e7435201517b5d332a9cd721f06
+          ARCHIVE: Portfolio_2_Studio45.1_2026-12-26.zip
+          SHA256: e845054fe427db2596f9c891311a713debcc79bedf4236889a479746396360c0
         run: |
           echo "$SHA256  $ARCHIVE" | sha256sum --check
           unzip -q "$ARCHIVE" -d "$RUNNER_TEMP/portfolio-site"
